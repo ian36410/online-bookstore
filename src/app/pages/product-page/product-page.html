@@ -1,4 +1,10 @@
-@if(product; as selected){
+@if (loading()){
+    <p role="status">商品載入中…</p>
+}
+@else if (loadError()){
+    <p role="alert">{{loadError()}}</p>
+}
+@else if(product(); as selected){
     <app-product-detail [product]="selected" />
 }
 @else {
