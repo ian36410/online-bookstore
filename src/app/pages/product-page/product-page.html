@@ -6,6 +6,17 @@
 }
 @else if(product(); as selected){
     <app-product-detail [product]="selected" />
+    <section aria-labelledby="related-products-heading">
+        <h2 id="related-products-heading">相關商品</h2>
+        <ul>
+            @for (related of relatedProducts(); track related.id) {
+                <li><a [routerLink]="['/product', related.id]">{{ related.name }}</a></li>
+            }
+            @empty {
+                <li>目前沒有同分類的其他商品。</li>
+            }
+        </ul>
+    </section>
 }
 @else {
     <p>找不到商品</p>

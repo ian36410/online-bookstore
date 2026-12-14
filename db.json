@@ -6,14 +6,16 @@
             "name": "原子習慣",
             "image": "https://placehold.co/300x400?text=Atomic+Habits",
             "price": 350,
-            "stock": 20
+            "stock": 20,
+            "category": "self-growth"
         },
         {
             "id": 2,
             "name": "被討厭的勇氣",
             "image": "https://placehold.co/300x400?text=Book+2",
             "price": 300,
-            "stock": 0
+            "stock": 0,
+            "category": "self-growth"
         }
     ]
 }
