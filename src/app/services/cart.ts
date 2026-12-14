@@ -7,6 +7,9 @@ export class Cart {
     private itemsState = signal<CartItem[]>([]);
     readonly items = this.itemsState.asReadonly();
     readonly totalQuantity = computed(() => this.items().reduce((total, item) => total + item.quantity, 0));
+    readonly totalAmount = computed(() =>
+        this.items().reduce((total, item) => total + item.product.price * item.quantity, 0),
+    );
 
     addItem(product: Product, quantity: number): boolean{
         const valid = Number.isInteger(quantity) && quantity > 0;
