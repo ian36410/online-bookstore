@@ -14,7 +14,7 @@ export class ProductCard {
   product = input.required<Product>();
   selected = output<Product>();
 
-  selectProduct(product: Product): void{
+  selectProduct(product: Product): void {
     this.selected.emit(product);
   }
 }

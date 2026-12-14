@@ -3,7 +3,16 @@ import { Product } from '../../models/product';
 import { ProductCard } from '../product-card/product-card';
 import { Product as ProductService } from '../../services/product';
 import { Router } from '@angular/router';
-import { catchError, debounceTime, distinctUntilChanged, finalize, map, of, startWith, switchMap } from 'rxjs';
+import {
+  catchError,
+  debounceTime,
+  distinctUntilChanged,
+  finalize,
+  map,
+  of,
+  startWith,
+  switchMap,
+} from 'rxjs';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -23,28 +32,30 @@ export class ProductList implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this.keywordChanges.pipe(
-      map(keyword => keyword.trim()),
-      debounceTime(300),
-      startWith(''),
-      distinctUntilChanged(),
-      switchMap(keyword => {
-        this.loadError.set('');
-        this.loading.set(true);
+    this.keywordChanges
+      .pipe(
+        map((keyword) => keyword.trim()),
+        debounceTime(300),
+        startWith(''),
+        distinctUntilChanged(),
+        switchMap((keyword) => {
+          this.loadError.set('');
+          this.loading.set(true);
 
-        return this.productService.fetchProducts(keyword).pipe(
-          catchError(() => {
-            this.loadError.set('商品載入失敗，請稍後再試');
-            return of([]);
-          }),
-          finalize(() => this.loading.set(false)),
-        );
-      }),
-      takeUntilDestroyed(this.destroyRef),
-    ).subscribe(products => this.products.set(products));
+          return this.productService.fetchProducts(keyword).pipe(
+            catchError(() => {
+              this.loadError.set('商品載入失敗，請稍後再試');
+              return of([]);
+            }),
+            finalize(() => this.loading.set(false)),
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((products) => this.products.set(products));
   }
 
-  viewProduct(product: Product): void{
+  viewProduct(product: Product): void {
     this.router.navigate(['/product', product.id]);
   }
 }

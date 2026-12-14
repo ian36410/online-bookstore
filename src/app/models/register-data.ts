@@ -1,5 +1,5 @@
-export interface RegisterData{
-    name: string;
-    phone: string;
-    email: string;
+export interface RegisterData {
+  name: string;
+  phone: string;
+  email: string;
 }

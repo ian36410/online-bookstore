@@ -21,19 +21,19 @@ export class ProductDetail {
     computation: () => 1,
   });
 
-  increaseQuantity(): void{
-    this.quantity.update(value => value + 1);
+  increaseQuantity(): void {
+    this.quantity.update((value) => value + 1);
   }
 
-  decreaseQuantity(): void{
-    this.quantity.update(value => value - 1);
+  decreaseQuantity(): void {
+    this.quantity.update((value) => value - 1);
   }
 
   subtotal = computed(() => this.quantity() * this.product().price);
 
-  addToCart(): void{
+  addToCart(): void {
     const isAdded = this.cartService.addItem(this.product(), this.quantity());
-    if(isAdded){
+    if (isAdded) {
       this.router.navigate(['/home']);
     }
   }

@@ -10,31 +10,24 @@ import { RouterLink } from '@angular/router';
 })
 export class Register {
   registerForm = new FormGroup({
-    name: new FormControl('',{
+    name: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-      ]
+      validators: [Validators.required],
     }),
 
     phone: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-      ]
+      validators: [Validators.required],
     }),
 
     email: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.email,
-      ]
+      validators: [Validators.required, Validators.email],
     }),
   });
 
-  onSubmit(): void{
-    if(this.registerForm.invalid){
+  onSubmit(): void {
+    if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;
     }

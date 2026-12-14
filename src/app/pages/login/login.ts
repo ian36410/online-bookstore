@@ -17,31 +17,26 @@ export class Login {
   loginForm = new FormGroup({
     username: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-      ]
+      validators: [Validators.required],
     }),
 
     password: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-      ]
+      validators: [Validators.required],
     }),
   });
 
-  onSubmit(): void{
+  onSubmit(): void {
     this.loginError.set('');
-    if(this.loginForm.invalid){
+    if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
     const loginInfo = this.loginForm.getRawValue();
     const isLoggedIn = this.authService.login(loginInfo.username, loginInfo.password);
-    if(isLoggedIn){
-      this.router.navigate(['/home'])
-    }
-    else{
+    if (isLoggedIn) {
+      this.router.navigate(['/home']);
+    } else {
       this.loginError.set('帳號或密碼錯誤');
     }
   }

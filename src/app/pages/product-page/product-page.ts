@@ -22,36 +22,38 @@ export class ProductPage implements OnInit {
   readonly relatedProducts = signal<ProductModel[]>([]);
 
   ngOnInit(): void {
-    this.route.paramMap.pipe(
-      map(params => numberAttribute(params.get('id'))),
-      distinctUntilChanged(),
-      switchMap(id => {
-        this.loadError.set('');
+    this.route.paramMap
+      .pipe(
+        map((params) => numberAttribute(params.get('id'))),
+        distinctUntilChanged(),
+        switchMap((id) => {
+          this.loadError.set('');
 
-        if (!Number.isSafeInteger(id) || id <= 0) {
-          this.loadError.set('找不到商品');
-          return EMPTY;
-        }
-
-        this.loading.set(true);
-
-        return forkJoin({
-          product: this.productService.fetchProductById(id),
-          products: this.productService.fetchProducts(),
-        }).pipe(
-          catchError(() => {
-            this.loadError.set('商品載入失敗或找不到商品');
+          if (!Number.isSafeInteger(id) || id <= 0) {
+            this.loadError.set('找不到商品');
             return EMPTY;
-          }),
-          finalize(() => this.loading.set(false)),
+          }
+
+          this.loading.set(true);
+
+          return forkJoin({
+            product: this.productService.fetchProductById(id),
+            products: this.productService.fetchProducts(),
+          }).pipe(
+            catchError(() => {
+              this.loadError.set('商品載入失敗或找不到商品');
+              return EMPTY;
+            }),
+            finalize(() => this.loading.set(false)),
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(({ product, products }) => {
+        this.product.set(product);
+        this.relatedProducts.set(
+          products.filter((book) => book.category === product.category && book.id !== product.id),
         );
-      }),
-      takeUntilDestroyed(this.destroyRef),
-    ).subscribe(({ product, products }) => {
-      this.product.set(product);
-      this.relatedProducts.set(
-        products.filter(book => book.category === product.category && book.id !== product.id),
-      );
-    });
+      });
   }
 }
