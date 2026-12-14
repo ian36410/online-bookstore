@@ -1,28 +1,151 @@
-<h2>註冊</h2>
-<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-  <label for="name">姓名</label>
-  <input id="name" formControlName="name" />
-  @if (registerForm.controls.name.touched && registerForm.controls.name.hasError('required')) {
-    <p style="color: red">請輸入姓名</p>
-  }
-  <br />
-  <label for="phone">電話</label>
-  <input id="phone" type="tel" formControlName="phone" />
-  @if (registerForm.controls.phone.touched && registerForm.controls.phone.hasError('required')) {
-    <p style="color: red">請輸入電話</p>
-  }
-  <br />
-  <label for="email">電子郵件</label>
-  <input id="email" type="email" formControlName="email" />
-  @if (registerForm.controls.email.touched) {
-    @if (registerForm.controls.email.hasError('required')) {
-      <p style="color: red">請輸入電子郵件</p>
+<h2 id="register-heading">註冊</h2>
+<form
+  #registerFormElement
+  class="register-form"
+  aria-labelledby="register-heading"
+  [formGroup]="registerForm"
+  (ngSubmit)="onSubmit()"
+>
+  @let controls = registerForm.controls;
+
+  <div class="register-field">
+    @let showUsernameError = controls.username.touched && controls.username.invalid;
+    <label for="username">帳號</label>
+    <input
+      pInputText
+      id="username"
+      formControlName="username"
+      autocomplete="username"
+      required
+      [invalid]="showUsernameError"
+      [attr.aria-invalid]="showUsernameError ? 'true' : null"
+      [attr.aria-describedby]="showUsernameError ? 'username-error' : null"
+    />
+    @if (showUsernameError) {
+      <p-message id="username-error" severity="error" variant="simple">請輸入帳號</p-message>
     }
-    @if (registerForm.controls.email.hasError('email')) {
-      <p style="color: red">電子郵件格式不正確</p>
+  </div>
+
+  <div class="register-field">
+    @let showPasswordError = controls.password.touched && controls.password.invalid;
+    <label for="password">密碼</label>
+    <input
+      pInputText
+      id="password"
+      type="password"
+      formControlName="password"
+      autocomplete="new-password"
+      required
+      [invalid]="showPasswordError"
+      [attr.aria-invalid]="showPasswordError ? 'true' : null"
+      [attr.aria-describedby]="showPasswordError ? 'password-error' : null"
+    />
+    @if (showPasswordError) {
+      <p-message id="password-error" severity="error" variant="simple">
+        @if (controls.password.hasError('required')) {
+          請輸入密碼
+        } @else {
+          密碼至少需要 8 個字元
+        }
+      </p-message>
     }
-  }
-  <br />
-  <button type="submit">註冊</button>
+  </div>
+
+  <div class="register-field">
+    @let showConfirmationError =
+      controls.confirmPassword.touched &&
+      (controls.confirmPassword.invalid || registerForm.hasError('passwordMismatch'));
+    <label for="confirmPassword">確認密碼</label>
+    <input
+      pInputText
+      id="confirmPassword"
+      type="password"
+      formControlName="confirmPassword"
+      autocomplete="new-password"
+      required
+      [invalid]="showConfirmationError"
+      [attr.aria-invalid]="showConfirmationError ? 'true' : null"
+      [attr.aria-describedby]="showConfirmationError ? 'confirmPassword-error' : null"
+    />
+    @if (showConfirmationError) {
+      <p-message id="confirmPassword-error" severity="error" variant="simple">
+        @if (controls.confirmPassword.hasError('required')) {
+          請再次輸入密碼
+        } @else {
+          兩次輸入的密碼不一致
+        }
+      </p-message>
+    }
+  </div>
+
+  <div class="register-field">
+    @let showNameError = controls.name.touched && controls.name.invalid;
+    <label for="name">姓名</label>
+    <input
+      pInputText
+      id="name"
+      formControlName="name"
+      autocomplete="name"
+      required
+      [invalid]="showNameError"
+      [attr.aria-invalid]="showNameError ? 'true' : null"
+      [attr.aria-describedby]="showNameError ? 'name-error' : null"
+    />
+    @if (showNameError) {
+      <p-message id="name-error" severity="error" variant="simple">請輸入姓名</p-message>
+    }
+  </div>
+
+  <div class="register-field">
+    @let showPhoneError = controls.phone.touched && controls.phone.invalid;
+    <label for="phone">手機號碼</label>
+    <input
+      pInputText
+      id="phone"
+      type="tel"
+      formControlName="phone"
+      autocomplete="tel-national"
+      required
+      [invalid]="showPhoneError"
+      [attr.aria-invalid]="showPhoneError ? 'true' : null"
+      [attr.aria-describedby]="showPhoneError ? 'phone-error' : null"
+    />
+    @if (showPhoneError) {
+      <p-message id="phone-error" severity="error" variant="simple">
+        @if (controls.phone.hasError('required')) {
+          請輸入手機號碼
+        } @else {
+          請輸入 09 開頭的 10 碼手機號碼
+        }
+      </p-message>
+    }
+  </div>
+
+  <div class="register-field">
+    @let showEmailError = controls.email.touched && controls.email.invalid;
+    <label for="email">電子郵件</label>
+    <input
+      pInputText
+      id="email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      required
+      [invalid]="showEmailError"
+      [attr.aria-invalid]="showEmailError ? 'true' : null"
+      [attr.aria-describedby]="showEmailError ? 'email-error' : null"
+    />
+    @if (showEmailError) {
+      <p-message id="email-error" severity="error" variant="simple">
+        @if (controls.email.hasError('required')) {
+          請輸入電子郵件
+        } @else {
+          電子郵件格式不正確
+        }
+      </p-message>
+    }
+  </div>
+
+  <button pButton type="submit">註冊</button>
 </form>
 <a routerLink="/login">已有帳號？返回登入</a>

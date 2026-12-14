@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  padding: 1.5rem 1rem;
+}
+
+h2 {
+  margin-block: 0 1.25rem;
+}
+
+.register-form,
+.register-field {
+  display: grid;
+}
+
+.register-form {
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.register-field {
+  gap: 0.375rem;
+}
+
+.register-field input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.register-form button {
+  justify-self: start;
+}

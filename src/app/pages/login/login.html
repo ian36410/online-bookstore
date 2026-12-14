@@ -1,20 +1,47 @@
 <h2>登入</h2>
 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  @let username = loginForm.controls.username;
+  @let showUsernameError = username.touched && username.hasError('required');
+
   <label for="username">帳號</label>
-  <input id="username" formControlName="username" />
-  @if (loginForm.controls.username.touched && loginForm.controls.username.hasError('required')) {
-    <p role="alert" style="color: red">請輸入帳號</p>
+  <input
+    pInputText
+    id="username"
+    formControlName="username"
+    autocomplete="username"
+    required
+    [invalid]="showUsernameError"
+    [attr.aria-invalid]="showUsernameError ? 'true' : null"
+    [attr.aria-describedby]="showUsernameError ? 'username-error' : null"
+  />
+
+  @if (showUsernameError) {
+    <p-message id="username-error" severity="error" variant="simple"> 請輸入帳號 </p-message>
   }
   <br />
+  @let password = loginForm.controls.password;
+  @let showPasswordError = password.touched && password.hasError('required');
+
   <label for="password">密碼</label>
-  <input id="password" type="password" formControlName="password" />
-  @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
-    <p role="alert" style="color: red">請輸入密碼</p>
+  <input
+    pInputText
+    id="password"
+    type="password"
+    formControlName="password"
+    autocomplete="current-password"
+    required
+    [invalid]="showPasswordError"
+    [attr.aria-invalid]="showPasswordError ? 'true' : null"
+    [attr.aria-describedby]="showPasswordError ? 'password-error' : null"
+  />
+
+  @if (showPasswordError) {
+    <p-message id="password-error" severity="error" variant="simple"> 請輸入密碼 </p-message>
   }
   <br />
-  <button type="submit">登入</button>
+  <button pButton type="submit">登入</button>
   @if (loginError()) {
-    <p role="alert" style="color: red">{{ loginError() }}</p>
+    <p-message severity="error">{{ loginError() }}</p-message>
   }
 </form>
 <a routerLink="/register">還沒有帳號？前往註冊</a>
