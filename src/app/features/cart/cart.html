@@ -39,7 +39,7 @@
           pButton
           type="button"
           [attr.aria-label]="'刪除 ' + item.product.name"
-          (click)="cartService.removeItem(item.product.id)"
+          (click)="confirmRemove(item, $event)"
         >
           刪除
         </button>
@@ -56,3 +56,5 @@
 <p>
   總金額：<strong>{{ cartService.totalAmount() | price }}</strong>
 </p>
+
+<p-confirmdialog defaultFocus="reject" />
