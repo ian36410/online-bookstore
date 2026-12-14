@@ -1,1 +1,60 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light dark;
+  --store-canvas: #f5f6f1;
+  --store-surface: #fffefa;
+  --store-text: #1b2e25;
+  --store-muted: #4e6358;
+  --store-border: #d9e2d8;
+  --store-accent: #225c48;
+  --store-accent-ink: #fff;
+  --store-accent-soft: #e5eee6;
+  --store-cover: #edf2eb;
+  --store-danger: #8b302c;
+  --store-danger-surface: #f9eae7;
+  --store-card-shadow: 0 0.375rem 1.5rem #1733270b;
+  --store-content-width: 72rem;
+  --store-gutter: clamp(1rem, 3.5vw, 2.5rem);
+  --store-display-font: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  font-family: system-ui, 'Microsoft JhengHei', sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --store-canvas: #18251f;
+    --store-surface: #223229;
+    --store-text: #f2f6ed;
+    --store-muted: #becdc3;
+    --store-border: #465a4f;
+    --store-accent: #a9ddbf;
+    --store-accent-ink: #19382b;
+    --store-accent-soft: #31483b;
+    --store-cover: #293e33;
+    --store-danger: #ffbdb3;
+    --store-danger-surface: #4b302b;
+    --store-card-shadow: 0 0.375rem 1.5rem #0003;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--store-canvas);
+  color: var(--store-text);
+}
+
+a {
+  color: var(--store-accent);
+}
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--store-accent);
+  outline-offset: 3px;
+}
+
+.store-container {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--store-content-width) + var(--store-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--store-gutter);
+}

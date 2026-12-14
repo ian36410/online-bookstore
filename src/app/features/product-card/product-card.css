@@ -1,5 +1,91 @@
-.out-of-stock {
-  border: 2px dashed;
-  padding: 10px;
-  margin: 10px;
+:host,
+article,
+p-card {
+  display: block;
+  block-size: 100%;
+}
+
+p-card {
+  --p-card-background: var(--store-surface);
+  --p-card-color: var(--store-text);
+  --p-card-border-radius: 1rem;
+  --p-card-shadow: var(--store-card-shadow);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--store-border);
+}
+
+.book-cover {
+  display: grid;
+  min-block-size: 12.75rem;
+  place-items: center;
+  padding: 1.25rem;
+  background: var(--store-cover);
+}
+
+.book-cover img {
+  display: block;
+  inline-size: 8.25rem;
+  block-size: auto;
+  border-radius: 0.25rem;
+  background: var(--store-surface);
+  box-shadow: 0 0.5rem 1.25rem #12241b2b;
+}
+
+.book-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.book-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.book-price,
+.book-stock {
+  margin: 0;
+  font-weight: 700;
+}
+
+.book-price {
+  color: var(--store-accent);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-stock {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--store-accent-soft);
+  color: var(--store-accent);
+  font-size: 0.8125rem;
+}
+
+.out-of-stock .book-stock {
+  background: var(--store-danger-surface);
+  color: var(--store-danger);
+}
+
+.book-details {
+  min-block-size: 2.75rem;
+  border-color: var(--store-accent);
+  background: var(--store-accent);
+  color: var(--store-accent-ink);
+}
+
+.book-details:hover {
+  border-color: var(--store-accent);
+  background: var(--store-accent-soft);
+  color: var(--store-accent);
+}
+
+.book-details:focus-visible {
+  outline: 2px solid var(--store-accent);
+  outline-offset: 3px;
 }

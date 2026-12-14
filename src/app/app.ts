@@ -11,4 +11,9 @@ import { Toast } from 'primeng/toast';
 })
 export class App {
   protected readonly title = signal('online-bookstore');
+
+  protected skipToMain(event: MouseEvent, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus();
+  }
 }

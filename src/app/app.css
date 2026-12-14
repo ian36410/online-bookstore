@@ -1,0 +1,19 @@
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.75rem;
+  inset-inline-start: var(--store-gutter);
+  transform: translateY(calc(-100% - 1rem));
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--store-surface);
+  color: var(--store-text);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main {
+  padding-block: clamp(1.25rem, 4vw, 2.75rem) 3rem;
+}

@@ -3,6 +3,8 @@ import { Product } from '../../models/product';
 import { ProductCard } from '../product-card/product-card';
 import { Product as ProductService } from '../../services/product';
 import { Router } from '@angular/router';
+import { Search } from '@primeicons/angular/search';
+import { InputText } from 'primeng/inputtext';
 import {
   catchError,
   debounceTime,
@@ -16,7 +18,7 @@ import {
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 
 @Component({
-  imports: [ProductCard],
+  imports: [ProductCard, InputText, Search],
   selector: 'app-product-list',
   styleUrl: './product-list.css',
   templateUrl: './product-list.html',

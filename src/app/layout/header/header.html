@@ -1,13 +1,34 @@
-<h1>網路書店</h1>
-@if (authService.isLoggedIn()) {
-  <p>您好，{{ authService.userName() }}</p>
-} @else {
-  <a routerLink="/login">登入</a>
-}
-<p>
-  購物車：
-  <a routerLink="/cart">{{ cartService.totalQuantity() }} 本</a>
-</p>
-<br />
-<a routerLink="/home">首頁</a>
-<br />
+<header class="site-header">
+  <div class="site-header-inner store-container">
+    <h1 class="site-title">
+      <a routerLink="/home">
+        <span class="site-mark">
+          <svg data-p-icon="book" aria-hidden="true"></svg>
+        </span>
+        網路書店
+      </a>
+    </h1>
+
+    <nav class="site-nav" aria-label="主要導覽">
+      <a routerLink="/home" routerLinkActive="current" ariaCurrentWhenActive="page">首頁</a>
+
+      @if (authService.isLoggedIn()) {
+        <span class="reader-name">您好，{{ authService.userName() }}</span>
+      } @else {
+        <a routerLink="/login" routerLinkActive="current" ariaCurrentWhenActive="page">登入</a>
+      }
+
+      <a
+        class="cart-link"
+        routerLink="/cart"
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        [attr.aria-label]="'購物車，' + cartService.totalQuantity() + ' 本'"
+      >
+        <svg data-p-icon="shopping-cart" aria-hidden="true"></svg>
+        購物車
+        <span class="cart-count" aria-hidden="true">{{ cartService.totalQuantity() }}</span>
+      </a>
+    </nav>
+  </div>
+</header>

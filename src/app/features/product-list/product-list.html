@@ -1,11 +1,41 @@
-<label for="product-search">搜尋商品名稱</label>
-<input id="product-search" type="search" #searchInput (input)="keyword.set(searchInput.value)" />
-@for (product of products(); track product.id) {
-  <app-product-card [product]="product" (selected)="viewProduct($event)" />
-}
-@if (loading()) {
-  <p role="status">商品載入中…</p>
-}
-@if (loadError()) {
-  <p role="alert">{{ loadError() }}</p>
-}
+<section aria-labelledby="catalog-title">
+  <div class="catalog-heading">
+    <h2 id="catalog-title">書籍目錄</h2>
+
+    <div class="catalog-search">
+      <label for="product-search">搜尋書名</label>
+      <div class="search-field">
+        <svg data-p-icon="search" aria-hidden="true"></svg>
+        <input
+          pInputText
+          id="product-search"
+          type="search"
+          #searchInput
+          (input)="keyword.set(searchInput.value)"
+        />
+      </div>
+    </div>
+  </div>
+
+  @if (loadError()) {
+    <p class="catalog-feedback error" role="alert">{{ loadError() }}</p>
+  } @else {
+    <p class="catalog-feedback" [class.empty]="!loading() && !products().length" role="status">
+      @if (loading()) {
+        商品載入中…
+      } @else if (products().length) {
+        共 {{ products().length }} 本書
+      } @else {
+        找不到符合的商品
+      }
+    </p>
+
+    @if (products().length) {
+      <ul class="product-grid" aria-label="商品清單" role="list">
+        @for (product of products(); track product.id) {
+          <li><app-product-card [product]="product" (selected)="viewProduct($event)" /></li>
+        }
+      </ul>
+    }
+  }
+</section>

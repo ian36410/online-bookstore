@@ -1,8 +1,37 @@
-<article [appOutOfStock]="product().stock">
-  <p>{{ product().name }}</p>
-  <p>價格：{{ product().price | price }}</p>
-  <p>庫存：{{ product().stock }}</p>
-  <img [ngSrc]="product().image" [alt]="product().name" width="150" height="200" />
-  <br />
-  <button type="button" (click)="selectProduct(product())">查看詳情</button>
+@let book = product();
+
+<article [appOutOfStock]="book.stock">
+  <p-card>
+    <ng-template #header>
+      <div class="book-cover">
+        <img [ngSrc]="book.image" [alt]="book.name" width="150" height="200" />
+      </div>
+    </ng-template>
+
+    <ng-template #title>
+      <h3 class="book-title">{{ book.name }}</h3>
+    </ng-template>
+
+    <div class="book-summary">
+      <p class="book-price">{{ book.price | price }}</p>
+
+      @if (book.stock === 0) {
+        <p class="book-stock">缺貨</p>
+      } @else {
+        <p class="book-stock">庫存：{{ book.stock }} 本</p>
+      }
+    </div>
+
+    <ng-template #footer>
+      <button
+        pButton
+        class="book-details"
+        type="button"
+        [attr.aria-label]="'查看詳情：' + book.name"
+        (click)="selectProduct(book)"
+      >
+        查看詳情
+      </button>
+    </ng-template>
+  </p-card>
 </article>
