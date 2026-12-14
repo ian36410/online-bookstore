@@ -1,3 +1,10 @@
+<label for="product-search">搜尋商品名稱</label>
+<input
+  id="product-search"
+  type="search"
+  #searchInput
+  (input)="keyword.set(searchInput.value)"
+/>
 @for(product of products(); track product.id){
     <app-product-card [product]="product" (selected)="viewProduct($event)" />
 }

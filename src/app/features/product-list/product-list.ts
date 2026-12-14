@@ -1,9 +1,10 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { Product } from '../../models/product';
 import { ProductCard } from '../product-card/product-card';
 import { Product as ProductService } from '../../services/product';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, finalize, map, of, startWith, switchMap } from 'rxjs';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [ProductCard],
@@ -17,14 +18,30 @@ export class ProductList implements OnInit {
   loading = signal(false);
   private productService = inject(ProductService);
   private router = inject(Router);
+  readonly keyword = signal('');
+  private readonly keywordChanges = toObservable(this.keyword);
+  private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this.loadError.set('');
-    this.loading.set(true);
-    this.productService.fetchProducts().pipe(finalize(() => this.loading.set(false))).subscribe({
-      next: book => this.products.set(book),
-      error: () => {this.loadError.set('商品載入失敗，請稍後再試')}
-    });
+    this.keywordChanges.pipe(
+      map(keyword => keyword.trim()),
+      debounceTime(300),
+      startWith(''),
+      distinctUntilChanged(),
+      switchMap(keyword => {
+        this.loadError.set('');
+        this.loading.set(true);
+
+        return this.productService.fetchProducts(keyword).pipe(
+          catchError(() => {
+            this.loadError.set('商品載入失敗，請稍後再試');
+            return of([]);
+          }),
+          finalize(() => this.loading.set(false)),
+        );
+      }),
+      takeUntilDestroyed(this.destroyRef),
+    ).subscribe(products => this.products.set(products));
   }
 
   viewProduct(product: Product): void{
